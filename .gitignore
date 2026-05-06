@@ -1,0 +1,15 @@
+# Backend
+Backend/**/target/
+Backend/**/*.log
+
+# Frontend
+Frontend/**/node_modules/
+Frontend/**/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
