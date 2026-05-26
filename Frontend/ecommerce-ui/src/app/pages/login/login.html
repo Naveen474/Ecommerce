@@ -1,26 +1,37 @@
 <div class="container">
 
-  <div class="card">
+  <div class="login-card">
 
-    <h1>Login</h1>
+    <h1>User Login</h1>
 
-    <input type="email"
-           placeholder="Email"
-           [(ngModel)]="loginData.email">
+    <p class="subtitle">
+      Welcome back
+    </p>
 
-    <input type="password"
-           placeholder="Password"
-           [(ngModel)]="loginData.password">
+    <input
+      type="email"
+      placeholder="Enter Email"
+      [(ngModel)]="loginData.email"
+    >
+
+    <input
+      type="password"
+      placeholder="Enter Password"
+      [(ngModel)]="loginData.password"
+    >
 
     <button (click)="login()">
       Login
     </button>
 
-    <p>{{ message }}</p>
-
-    <p>
+    <p class="bottom-text">
       Don't have an account?
       <a routerLink="/register">Register</a>
+    </p>
+
+    <p class="bottom-text">
+      Admin?
+      <a routerLink="/admin-login">Admin Login</a>
     </p>
 
   </div>

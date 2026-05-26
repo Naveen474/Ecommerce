@@ -1,0 +1,29 @@
+<div class="container">
+
+  <div class="login-card">
+
+    <h1>Admin Panel</h1>
+
+    <p class="subtitle">
+      Login to manage products
+    </p>
+
+    <input
+      type="email"
+      placeholder="Enter Admin Email"
+      [(ngModel)]="email"
+    >
+
+    <input
+      type="password"
+      placeholder="Enter Password"
+      [(ngModel)]="password"
+    >
+
+    <button (click)="login()">
+      Login
+    </button>
+
+  </div>
+
+</div>

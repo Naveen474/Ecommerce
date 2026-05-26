@@ -8,10 +8,10 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String name;
     private double price;
     private String description;
+    private String imageUrl;
 
     // Getters and Setters
     public Long getId() {
@@ -45,4 +45,8 @@ public class Product {
     public void setDescription(String description) {
         this.description = description;
     }
+
+    public String getImageUrl(){ return imageUrl; }
+
+    public void setImageUrl(String imageUrl){ this.imageUrl = imageUrl; }
 }

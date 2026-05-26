@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/products")
@@ -27,5 +28,23 @@ public class ProductController {
     @GetMapping
     public List<Product> getAllProducts() {
         return repo.findAll();
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteProduct(@PathVariable Long id){
+        repo.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Product updateProduct(@PathVariable Long id , @RequestBody Product updatedProduct){
+        Product product = repo.findById(id).orElseThrow();
+
+        product.setName(updatedProduct.getName());
+
+        product.setPrice(updatedProduct.getPrice());
+
+        product.setDescription(updatedProduct.getDescription());
+
+        return repo.save(product);
     }
 }
