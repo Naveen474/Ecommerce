@@ -17,6 +17,8 @@ export class AdminDashboardComponent implements OnInit {
 
   products: Product[] = [];
 
+  searchText ='';
+
   newProduct: Product = {
     name: '',
     price: 0,
@@ -110,4 +112,17 @@ export class AdminDashboardComponent implements OnInit {
 
   this.newProduct = { ...product };
   }
+
+  filteredProducts() {
+
+  return this.products.filter(product =>
+
+    product.name
+      .toLowerCase()
+      .includes(
+        this.searchText.toLowerCase()
+      )
+
+  );
+}
 }

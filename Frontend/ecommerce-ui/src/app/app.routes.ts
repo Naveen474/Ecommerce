@@ -39,6 +39,12 @@ export const routes: Routes = [
     path: 'admin',
     component: AdminDashboardComponent,
     canActivate: [adminGuard]
+  },
+
+  {
+    path: 'user-dashboard',
+    loadComponent: () => 
+      import('./pages/user-dashboard/user-dashboard').then(m => m.UserDashboardComponent )
   }
 
 ];

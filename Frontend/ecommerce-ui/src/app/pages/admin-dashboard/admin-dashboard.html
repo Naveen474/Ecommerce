@@ -27,6 +27,12 @@
       [(ngModel)]="newProduct.imageUrl"
     >
 
+    <input
+      type="text"
+      placeholder="Search Products"
+      [(ngModel)]="searchText"
+    >
+
     <button (click)="addProduct()">
       Add Product
     </button>
@@ -37,7 +43,7 @@
 
     <div
       class="card"
-      *ngFor="let product of products"
+      *ngFor="let product of filteredProducts()"
     >
 
       <h2>{{ product.name }}</h2>
