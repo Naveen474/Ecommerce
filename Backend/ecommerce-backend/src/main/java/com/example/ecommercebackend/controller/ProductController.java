@@ -3,6 +3,7 @@ package com.example.ecommercebackend.controller;
 import com.example.ecommercebackend.model.Product;
 import com.example.ecommercebackend.repository.ProductRepository;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
@@ -30,6 +31,11 @@ public class ProductController {
         return repo.findAll();
     }
 
+    @GetMapping("{id}")
+    public ResponseEntity<Product> getProductById(@PathVariable Long id){
+        return repo.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    }
+
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id){
         repo.deleteById(id);
@@ -44,6 +50,10 @@ public class ProductController {
         product.setPrice(updatedProduct.getPrice());
 
         product.setDescription(updatedProduct.getDescription());
+
+        product.setImageUrl(updatedProduct.getImageUrl());
+
+        product.setCategory(updatedProduct.getCategory());
 
         return repo.save(product);
     }
